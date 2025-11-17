@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>给小杰宝宝的信</title>
+<style>
+body {
+  margin: 0;
+  background: #ffffff; /* 网页背景白色 */
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.container {
+  max-width: 760px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #ffffff; /* 信件容器白色 */
+  color: black;
+  border-radius: 14px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 10;
+}
+
+#letter {
+  white-space: pre-wrap;
+  font-size: 18px;
+  line-height: 1.8;
+  min-height: 300px;
+}
+
+/* SVG 爱心样式 */
+.heart {
+  position: absolute;
+  width: 50px; /* 默认中号大小，可通过JS修改 */
+  height: 50px;
+  pointer-events: none;
+  z-index: 5;
+  animation: rise 4s linear forwards, pulse 1.5s infinite alternate;
+}
+
+.heart svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity:1; }
+  100% { transform: translateY(-1200px) scale(1.5); opacity:0; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); }
+  100% { transform: scale(1.2); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>给小杰宝宝的信</h2>
+  <div id="letter"></div>
+</div>
+
+<script>
+// 信件内容
+const message = `致小杰宝宝：
+
+生日快乐小宝宝！谢谢你出现在了这个世界，让我有机会认识你，喜欢你，和你在一起^-^ 对不起这么重要的日子没能在你身边TvT 欠你的一起吃的小蛋糕回去给你补三个！
+
+非常幸运能陪你从21岁长大到22岁，就算你比我大很多你也是我的小宝宝！希望你的22岁开开心心，23岁生日也一起过吧！和你在一起之后我开始期待能快点回国见到你，我想你。你看着我亲我抱我的时候，我喜欢看你的眼睛，你是全世界最帅最棒最厉害的小宝宝，你的存在让我的生活变得更加美好了。
+
+谢谢你把自己养成了一个特别特别好的人，谢谢你一直有好好照顾自己，谢谢你的爱，谢谢你给我一往无前的勇气。
+
+爱你的小文宝宝
+2025年11月18日`;
+
+// 打字机效果
+let idx = 0;
+function typeLetter() {
+  if(idx >= message.length) return;
+  const ch = message[idx];
+  document.getElementById("letter").innerHTML += (ch === "\n") ? "<br>" : ch;
+  idx++;
+  setTimeout(typeLetter, 40);
+}
+// 自动播放
+window.onload = () => {
+  typeLetter();
+};
+
+// 爱心生成函数
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  
+  // 随机大小: 小/中/大
+  const sizes = [0.3, 1, 2]; // 小/中/大倍数
+  const scale = sizes[Math.floor(Math.random()*sizes.length)];
+  const base = 50; // 中号基础大小
+  const size = base * scale;
+  heart.style.width = size + 'px';
+  heart.style.height = size + 'px';
+
+  // 随机水平位置
+  heart.style.left = Math.random() * (window.innerWidth - size) + 'px';
+  // 从底部开始
+  heart.style.top = (window.scrollY + window.innerHeight) + 'px';
+
+  // 三色随机
+  const colors = ["#ff0000","#ff85a2","#ffffff"];
+  const color = colors[Math.floor(Math.random()*colors.length)];
+
+  // 使用 SVG 心形
+  heart.innerHTML = `<svg viewBox="0 0 512 512"><path fill="${color}" d="M256 464s-13-12-46-35c-88-69-148-123-148-209 0-73 59-132 132-132 42 0 78 22 98 55 20-33 56-55 98-55 73 0 132 59 132 132 0 86-60 140-148 209-33 23-46 35-46 35z"/></svg>`;
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+// 定时生成爱心
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
